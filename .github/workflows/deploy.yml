@@ -34,12 +34,12 @@ jobs:
         run: npx ng build --configuration production --base-href "/PandaBoostingWebsite/"
 
       - name: Add SPA 404 fallback
-        run: cp dist/*/browser/index.html dist/*/browser/404.html
+        run: cp dist/panda-boosting-angular/browser/index.html dist/panda-boosting-angular/browser/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: "dist/PandaBoostingWebsite/browser"
+          path: "dist/panda-boosting-angular/browser"
 
   deploy:
     environment:
