@@ -15,8 +15,8 @@ type FilterOption = "All" | ReviewSource;
         <main class="mx-auto max-w-5xl px-6 py-14">
             <section class="flex flex-col justify-between gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end">
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Reviews</h1>
-                    <p class="mt-2 text-sm text-muted">
+                    <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Reviews</h1>
+                    <p class="mt-2 text-sm text-silver">
                         Feedback from Discord tickets and verified Sythe vouches.
                     </p>
                 </div>
@@ -24,7 +24,7 @@ type FilterOption = "All" | ReviewSource;
                         [href]="sytheVouchesUrl"
                         target="_blank"
                         rel="noreferrer"
-                        class="shrink-0 rounded-md bg-amber px-4 py-2.5 text-sm font-semibold text-obsidian hover:bg-amber-bright"
+                        class="shrink-0 rounded-md bg-amber px-4 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-amber-bright"
                 >
                     View Sythe Vouches
                 </a>
@@ -35,12 +35,14 @@ type FilterOption = "All" | ReviewSource;
                     <button
                             type="button"
                             (click)="activeFilter.set(option)"
-                            class="rounded-md px-3.5 py-2 font-mono text-xs transition"
+                            class="rounded-md border px-3.5 py-2 font-mono text-xs transition"
+                            [class.border-amber]="activeFilter() === option"
                             [class.bg-amber]="activeFilter() === option"
                             [class.text-obsidian]="activeFilter() === option"
                             [class.font-semibold]="activeFilter() === option"
+                            [class.border-hairline]="activeFilter() !== option"
                             [class.bg-charcoal]="activeFilter() !== option"
-                            [class.text-muted]="activeFilter() !== option"
+                            [class.text-silver]="activeFilter() !== option"
                     >
                         {{ option }}
                     </button>

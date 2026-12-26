@@ -1,8 +1,9 @@
-import { Routes } from "@angular/router";
-import { Home } from "./pages/home/home.component";
+import {Routes} from "@angular/router";
+import {Home} from "./pages/home/home.component";
+import {FaqPageComponent} from "./pages/faq/faq-page.component";
 
 export const routes: Routes = [
-    { path: "", component: Home },
+    {path: "", component: Home},
     {
         path: "services",
         loadComponent: () =>
@@ -18,5 +19,7 @@ export const routes: Routes = [
         loadComponent: () =>
             import("./pages/reviews/reviews.component").then((m) => m.Reviews)
     },
-    { path: "**", redirectTo: "" }
+    {path: "faq", component: FaqPageComponent},
+    
+    {path: "**", redirectTo: ""}
 ];

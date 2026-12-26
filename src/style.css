@@ -3,15 +3,21 @@
 @theme {
     --color-obsidian: #0b0c0e;
     --color-charcoal: #13161b;
-    --color-hairline: #242933;
+    --color-surface-elevated: #191d24;
+    --color-hairline: #28303d;
     --color-amber: #d4a024;
     --color-amber-bright: #f0c44d;
     --color-ink: #f4f5f7;
-    --color-muted: #9aa3b2;
+    --color-silver: #cfd6e2;
+    --color-muted: #b0b9c8;
 }
 
 html {
     background-color: var(--color-obsidian);
     color: var(--color-ink);
     scroll-behavior: smooth;
+}
+
+.tabular-nums-ui {
+    font-variant-numeric: tabular-nums;
 }

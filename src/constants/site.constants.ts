@@ -17,8 +17,16 @@ export const BRAND_NAME = "Panda Boosting";
 export const OPERATOR_ORIGIN = "Austria (CET/CEST)";
 export const DISCORD_INVITE_URL = "https://discord.gg/pandaboost";
 export const SYTHE_THREAD_URL = "https://www.sythe.org/members/pandaboosting.1736842/";
+export const EPVP_THREAD_URL = "https://www.elitepvpers.com/forum/members/4113028-uganda-panda-boosting.html";
 export const DISCORD_MEMBER_COUNT = "700+";
+export const COMPLETED_CAPES_COUNT = "500+";
+export const AVG_COMPLETION_TIME = "~1–2h";
 export const LOGO_IMAGE_PATH = "/images/PandaBoosting_Small.jpg";
+export const HOME_SERVICES_SUBCOPY =
+    "Scope and delivery fit only. Exact tier pricing, gear screenshots, and Parsec rules live on the services page.";
+export const HOME_SERVICES_FOOTER_NOTE =
+    "Select a card to open its gear requirements and tier breakdown.";
+export const HOME_SERVICE_CTA_LABEL = "Gear & tiers";
 export const ABOUT_ME_COPY = `I'm an OSRS player from Austria and have been playing RuneScape since 2008, mostly on iron accounts. Over the years, I've done plenty of Infernos and Quivers, and after helping out friends, I figured I'd start offering my services to others too.
 
 I work full-time as a software engineer and run everything here on the side. There's no team behind the scenes, it's just me handling bookings, tickets, runs, and everything else.
@@ -38,6 +46,14 @@ export const PAYMENT_RAILS = [
     "USDT",
     "Cashapp-BTC",
 ] as const;
+
+export const ACCEPTED_PAYMENTS_HEADING = "Accepted Payments";
+export const TRUST_FOOTER_ESCROW_NOTE =
+    "Work starts after payment is received, and bulk orders can be split into batches.";
+export const TRUST_FOOTER_RETRY_NOTE =
+    "If a remote session fails due to your internet, I offer a free login retry or a partial refund.";
+export const TRUST_FOOTER_SAFETY_NOTE =
+    "I handle all services myself, and if anyone else is ever involved, I will tell you before in the ticket.";
 
 export const SERVICE_TIERS: readonly ServiceTier[] = [
     {
