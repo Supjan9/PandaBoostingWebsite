@@ -87,19 +87,19 @@ export const SERVICES_CATALOG: readonly ServiceSection[] = [
             {
                 id: 'inf-1',
                 label: 'Tbow Setup',
-                imagePath: '/images/Inferno_Tbow.png',
+                imagePath: 'images/Inferno_Tbow.png',
                 requirementsNote: 'Assumes Rigour (except Zerk/Pure), Twisted bow, blowpipe/backup, and prayer/restore loadouts.'
             },
             {
                 id: 'inf-2',
                 label: 'Bowfa Setup',
-                imagePath: '/images/Bowfa_Inferno.jpg',
+                imagePath: 'images/Bowfa_Inferno.jpg',
                 requirementsNote: 'Assumes Rigour, full Crystal armor + Bowfa, and high-defence/prayer inventory.'
             },
             {
                 id: 'inf-3',
                 label: 'Crossbow Setup',
-                imagePath: '/images/Inferno_Crossbow.png',
+                imagePath: 'images/Inferno_Crossbow.png',
                 requirementsNote: 'Assumes Rigour, Armadyl crossbow setup, and conservative wave-solver supplies.'
             }
         ]
@@ -161,13 +161,13 @@ export const SERVICES_CATALOG: readonly ServiceSection[] = [
             {
                 id: 'dq-1',
                 label: 'Bowfa Setup',
-                imagePath: '/images/Bowfa_Quiver.jpg',
+                imagePath: 'images/Bowfa_Quiver.jpg',
                 requirementsNote: 'Bowfa + Crystal setup with melee finisher and wave-stacking supplies.'
             },
             {
                 id: 'dq-2',
                 label: 'Max Colosseum Setup',
-                imagePath: '/images/Max_Colosseum.png',
+                imagePath: 'images/Max_Colosseum.png',
                 requirementsNote: 'High-DPS Colosseum setup assuming Rigour on main accounts.'
             }
         ]

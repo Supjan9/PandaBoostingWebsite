@@ -21,7 +21,7 @@ export const EPVP_THREAD_URL = "https://www.elitepvpers.com/forum/members/411302
 export const DISCORD_MEMBER_COUNT = "700+";
 export const COMPLETED_CAPES_COUNT = "500+";
 export const AVG_COMPLETION_TIME = "~1–2h";
-export const LOGO_IMAGE_PATH = "/images/PandaBoosting_Small.jpg";
+export const LOGO_IMAGE_PATH = "images/PandaBoosting_Small.jpg";
 export const HOME_SERVICES_SUBCOPY =
     "Scope and delivery fit only. Exact tier pricing, gear screenshots, and Parsec rules live on the services page.";
 export const HOME_SERVICES_FOOTER_NOTE =
