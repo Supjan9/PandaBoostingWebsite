@@ -1,0 +1,8 @@
+@"
+/node_modules
+/dist
+/.angular
+/tmp
+/.idea/*
+!.idea/.gitignore
+"@ | Set-Content -Path .gitignore -Encoding UTF8
