@@ -135,17 +135,6 @@ const COMBAT_ACHIEVEMENTS_COPY = "Combat achievement bundles for a variety of bo
                     {{ homeServicesFooterNote }}
                 </p>
             </section>
-
-            <section id="operator" class="border-b border-hairline py-16">
-                <div class="rounded-xl border border-hairline bg-charcoal p-8">
-                    <h2 class="text-2xl font-bold tracking-tight text-ink">One Operator. Direct Accountability.</h2>
-                    <p class="mt-3 max-w-3xl text-silver">
-                        Based in {{ operatorOrigin }}, every ticket is handled directly without rotating workers or
-                        handoffs. Gear assumptions, remote pricing, and schedules are confirmed upfront before anything
-                        starts.
-                    </p>
-                </div>
-            </section>
             <section id="reviews" class="border-b border-hairline py-16">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <h2 class="text-2xl font-bold tracking-tight text-ink">Reviews</h2>
