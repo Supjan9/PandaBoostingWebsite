@@ -31,7 +31,9 @@ export const ABOUT_ME_COPY = `I'm an OSRS player from Austria and have been play
 
 I work full-time as a software engineer and run everything here on the side. There's no team behind the scenes, it's just me handling bookings, tickets, runs, and everything else.
 
-I try to get back to everyone as soon as I can, but since I do this alongside a full-time job, replies might take a little longer when I'm working, offline, or asleep. Thanks for being patient!`;
+I try to get back to everyone as soon as I can, but since I do this alongside a full-time job, replies might take a little longer when I'm working, offline, or asleep. Thanks for being patient!
+
+If you're not looking to book anything and just want tips for doing the bosses on your own, Inferno, combat achievements, or anything else, I'm happy to coach and share advice for free whenever I have spare time. Just shoot me a message on Discord.`;
 export const CUSTOM_TICKET_HEADLINE = "Didn't find the service you are looking for?";
 export const CUSTOM_TICKET_COPY =
     "Create a ticket for custom inquiries, discounted bulk kills, or if you just have a question.";

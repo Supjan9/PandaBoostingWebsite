@@ -1,0 +1,96 @@
+.services-page {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    --service-glow-primary: rgba(239, 68, 68, 0.14);
+    --service-glow-secondary: rgba(245, 158, 11, 0.1);
+}
+
+.services-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: radial-gradient(ellipse 65% 45% at 50% 0%, var(--service-glow-primary), transparent 70%),
+    radial-gradient(ellipse 50% 38% at 85% 22%, var(--service-glow-secondary), transparent 72%);
+}
+
+.services-bg-media {
+    position: fixed;
+    top: 2rem;
+    right: max(1.5rem, calc((100vw - 64rem) / 2 + 1.5rem));
+    width: min(36rem, 48vw);
+    height: min(21rem, 34vh);
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(
+            ellipse 66% 64% at 56% 48%,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.52) 52%,
+            transparent 88%
+    );
+    mask-image: radial-gradient(
+            ellipse 66% 64% at 56% 48%,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.52) 52%,
+            transparent 88%
+    );
+}
+
+.services-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.28;
+    filter: saturate(0.92) contrast(1.08) blur(0.5px);
+    transform: scale(1.04);
+}
+
+.services-page[data-theme="infernal-cape"] {
+    --service-glow-primary: rgba(220, 38, 38, 0.15);
+    --service-glow-secondary: rgba(234, 88, 12, 0.1);
+}
+
+.services-page[data-theme="dizanas-quiver"] {
+    --service-glow-primary: rgba(234, 179, 8, 0.14);
+    --service-glow-secondary: rgba(217, 119, 6, 0.09);
+}
+
+.services-page[data-theme="combat-achievements"] {
+    --service-glow-primary: rgba(203, 213, 225, 0.12);
+    --service-glow-secondary: rgba(148, 163, 184, 0.07);
+}
+
+.services-page[data-theme="blood-torva"] {
+    --service-glow-primary: rgba(153, 27, 27, 0.22);
+    --service-glow-secondary: rgba(185, 28, 28, 0.11);
+}
+
+@media (max-width: 768px) {
+    .services-bg-media {
+        top: 1.5rem;
+        right: 50%;
+        width: min(26rem, 92vw);
+        height: min(15rem, 26vh);
+        transform: translateX(50%);
+        -webkit-mask-image: radial-gradient(
+                ellipse 72% 66% at 50% 50%,
+                rgba(0, 0, 0, 0.78) 0%,
+                rgba(0, 0, 0, 0.35) 58%,
+                transparent 90%
+        );
+        mask-image: radial-gradient(
+                ellipse 72% 66% at 50% 50%,
+                rgba(0, 0, 0, 0.78) 0%,
+                rgba(0, 0, 0, 0.35) 58%,
+                transparent 90%
+        );
+    }
+
+    .services-bg-image {
+        opacity: 0.2;
+    }
+}

@@ -38,60 +38,96 @@ const INFERNAL_CAPE_STARTING_NOTE = "Starts at $29.";
 const QUIVER_STARTING_NOTE = "Starts at $27.";
 const BLOOD_TORVA_COPY = "Awakened bosses in a bundle or individual kills.";
 const COMBAT_ACHIEVEMENTS_COPY = "Combat achievement bundles for a variety of bosses.";
+const HERO_STYLE_URL = "./home.component.css";
+const HERO_BRAND_IMAGE_PATH = "/images/PandaBoosting_Small.jpg";
+const HERO_INFERNAL_STAT_VALUE = "500+";
+const HERO_INFERNAL_STAT_LABEL = "Infernal Capes";
+const HERO_QUIVER_STAT_VALUE = "650+";
+const HERO_QUIVER_STAT_LABEL = "Quivers";
+const HERO_MEMBERS_STAT_LABEL = "Discord members";
+const HERO_TURNAROUND_STAT_LABEL = "Avg turnaround";
+const HERO_PROOF_LINK_LABEL = "Sythe vouches";
+const HERO_PROOF_LINK_ARROW = "->";
 
 @Component({
     selector: "app-home",
     imports: [RouterLink],
+    styleUrl: HERO_STYLE_URL,
     template: `
         <main class="mx-auto max-w-6xl px-6">
-            <section class="border-b border-hairline py-20">
-                <p class="font-mono text-xs uppercase tracking-widest text-amber-bright">
-                    {{ operatorOrigin }}
-                </p>
-                <h1 class="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-ink sm:text-6xl">
-                    Infernal Capes, Quivers and more based in Europe.
-                </h1>
-                <p class="mt-5 max-w-2xl text-base text-silver">
-                    Infernal Capes from <strong class="font-semibold text-amber-bright">$29</strong> and Quivers from
-                    <strong class="font-semibold text-amber-bright">$27</strong>. 
-                    All done by myself in Discord tickets
-                    with
-                    no
-                    workers, no middleman, and Parsec remote options available.
-                </p>
-                <div class="mt-8 flex flex-wrap items-center gap-3">
-                    <a
-                            [href]="discordInviteUrl"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="Join our Discord to order OSRS services"
-                            class="rounded-md bg-amber px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-amber-bright"
-                    >
-                        Order via Discord Ticket
-                    </a>
-                    <a
-                            routerLink="/services"
-                            aria-label="Preview gear setups and live pricing"
-                            class="rounded-md border border-hairline bg-surface-elevated px-5 py-3 text-sm font-semibold text-ink transition hover:border-amber"
-                    >
-                        Check Gear &amp; Pricing
-                    </a>
+            <section class="home-hero border-b border-hairline py-16 sm:py-24">
+                <div class="home-hero-backdrop" aria-hidden="true">
+                    <img
+                            [src]="brandImagePath"
+                            alt=""
+                            width="512"
+                            height="512"
+                            decoding="async"
+                            class="home-hero-backdrop-img"
+                    />
                 </div>
 
-                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-hairline bg-charcoal px-4 py-3 font-mono text-xs text-silver tabular-nums-ui">
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                        <span><strong class="text-amber-bright">500+</strong> Infernal Capes done</span>
-                        <span><strong class="text-amber-bright">650+</strong> Quivers done</span>
-                        <span><strong class="text-ink">{{ discordMemberCount }}</strong> Discord members</span>
-                        <span>Avg <strong class="text-ink">{{ avgCompletionTime }}</strong> turnaround</span>
+                <div class="relative z-10 max-w-4xl">
+                    <p class="font-mono text-xs uppercase tracking-widest text-amber-bright">
+                        {{ operatorOrigin }}
+                    </p>
+                    <h1 class="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+                        Infernal Capes, Quivers and more based in Europe.
+                    </h1>
+                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-silver">
+                        Infernal Capes from <strong class="font-semibold text-amber-bright">$29</strong> and Quivers
+                        from
+                        <strong class="font-semibold text-amber-bright">$27</strong>.
+                        All done by myself in Discord tickets
+                        with
+                        no
+                        workers, no middleman, and Parsec remote options available.
+                    </p>
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a
+                                [href]="discordInviteUrl"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="Join our Discord to order OSRS services"
+                                class="rounded-md bg-amber px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-amber-bright"
+                        >
+                            Order via Discord Ticket
+                        </a>
+                        <a
+                                routerLink="/services"
+                                aria-label="Preview gear setups and live pricing"
+                                class="rounded-md border border-hairline bg-surface-elevated/90 px-5 py-3 text-sm font-semibold text-ink transition hover:border-amber"
+                        >
+                            Check Gear &amp; Pricing
+                        </a>
+                    </div>
+                </div>
+
+                <div class="home-hero-metrics">
+                    <div class="home-hero-metric">
+                        <span class="home-hero-metric-value">{{ infernalStatValue }}</span>
+                        <span class="home-hero-metric-label">{{ infernalStatLabel }}</span>
+                    </div>
+                    <div class="home-hero-metric">
+                        <span class="home-hero-metric-value">{{ quiverStatValue }}</span>
+                        <span class="home-hero-metric-label">{{ quiverStatLabel }}</span>
+                    </div>
+                    <div class="home-hero-metric">
+                        <span class="home-hero-metric-value text-ink">{{ discordMemberCount }}</span>
+                        <span class="home-hero-metric-label">{{ membersStatLabel }}</span>
+                    </div>
+                    <div class="home-hero-metric">
+                        <span class="home-hero-metric-value text-ink">{{ avgCompletionTime }}</span>
+                        <span class="home-hero-metric-label">{{ turnaroundStatLabel }}</span>
                     </div>
                     <a
                             [href]="sytheThreadUrl"
                             target="_blank"
                             rel="noreferrer"
-                            class="text-amber-bright underline-offset-4 hover:underline"
+                            class="home-hero-proof-link"
                     >
-                        Proof &amp; Sythe vouches -&gt;
+                        <span>{{ proofLinkLabel }}</span>
+                        <span>{{ proofLinkArrow }}</span>
                     </a>
                 </div>
             </section>
@@ -194,6 +230,15 @@ export class Home {
     private readonly title = inject(Title);
 
     readonly brandName = BRAND_NAME;
+    readonly brandImagePath = HERO_BRAND_IMAGE_PATH;
+    readonly infernalStatValue = HERO_INFERNAL_STAT_VALUE;
+    readonly infernalStatLabel = HERO_INFERNAL_STAT_LABEL;
+    readonly quiverStatValue = HERO_QUIVER_STAT_VALUE;
+    readonly quiverStatLabel = HERO_QUIVER_STAT_LABEL;
+    readonly membersStatLabel = HERO_MEMBERS_STAT_LABEL;
+    readonly turnaroundStatLabel = HERO_TURNAROUND_STAT_LABEL;
+    readonly proofLinkLabel = HERO_PROOF_LINK_LABEL;
+    readonly proofLinkArrow = HERO_PROOF_LINK_ARROW;
     readonly operatorOrigin = OPERATOR_ORIGIN;
     readonly discordInviteUrl = DISCORD_INVITE_URL;
     readonly sytheThreadUrl = SYTHE_THREAD_URL;

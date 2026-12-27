@@ -24,6 +24,7 @@ import {
 } from "../../data/services.catalog";
 
 const SERVICES_SELECTOR = "app-services";
+const SERVICES_STYLE_URL = "./services.component.css";
 const SERVICES_PAGE_TITLE_SUFFIX = " - Services";
 const DEFAULT_SERVICE_ID: ServiceSection["id"] = "infernal-cape";
 const DEFAULT_MODE: ServiceMode = "login";
@@ -31,6 +32,16 @@ const DEFAULT_TIER_ID = "inf-max";
 const COMBAT_ACHIEVEMENTS_ID: ServiceSection["id"] = "combat-achievements";
 const DIZANAS_QUIVER_ID: ServiceSection["id"] = "dizanas-quiver";
 const BLOOD_TORVA_ID: ServiceSection["id"] = "blood-torva";
+const INFERNAL_BG_IMAGE_PATH = "/images/bg_inferno.webp";
+const QUIVER_BG_IMAGE_PATH = "/images/bg_colosseum.webp";
+const COMBAT_ACHIEVEMENTS_BG_IMAGE_PATH = "/images/bg_combats.webp";
+const BLOOD_TORVA_BG_IMAGE_PATH = "/images/bg_vardorvis.webp";
+const SERVICE_BG_IMAGES: Record<ServiceSection["id"], string> = {
+    [DEFAULT_SERVICE_ID]: INFERNAL_BG_IMAGE_PATH,
+    [DIZANAS_QUIVER_ID]: QUIVER_BG_IMAGE_PATH,
+    [COMBAT_ACHIEVEMENTS_ID]: COMBAT_ACHIEVEMENTS_BG_IMAGE_PATH,
+    [BLOOD_TORVA_ID]: BLOOD_TORVA_BG_IMAGE_PATH
+};
 const REMOTE_TICKET_LABEL = "Ticket for remote";
 const LOGIN_MODE_LABEL = "Login";
 const REMOTE_MODE_LABEL = "Parsec";
@@ -49,7 +60,18 @@ const BLOOD_TORVA_MANDATORY_REQUIREMENTS_TEXT =
     "Mandatory: DT2 awakened orbs/access, melee/ranged/mage switches per boss, and stamina/brew stock.";
 const BLOOD_TORVA_LAST_UPDATED_TEXT = "Rates verified for current OSRS balance (2026)";
 const SERVICES_TEMPLATE = `
-        <main class="mx-auto max-w-5xl px-6 py-14">
+        <main class="services-page mx-auto max-w-5xl px-6 py-14" [attr.data-theme]="selectedServiceId()">
+            @if (activeBackgroundImage(); as bgImage) {
+                <div class="services-bg-media" aria-hidden="true">
+                    <img
+                            [src]="bgImage"
+                            alt=""
+                            decoding="async"
+                            class="services-bg-image"
+                    />
+                </div>
+            }
+
             <section class="flex flex-col justify-between gap-6 border-b border-hairline pb-8 md:flex-row md:items-end">
                 <div>
                     <p class="font-mono text-xs uppercase tracking-widest text-amber-bright">
@@ -304,6 +326,7 @@ const SERVICES_TEMPLATE = `
 
 @Component({
     selector: SERVICES_SELECTOR,
+    styleUrl: SERVICES_STYLE_URL,
     template: SERVICES_TEMPLATE
 })
 export class Services {
@@ -331,6 +354,11 @@ export class Services {
     readonly activeService = computed(
         () => this.catalog.find((item) => item.id === this.selectedServiceId()) ?? this.catalog[0]
     );
+
+    readonly activeBackgroundImage = computed(() => {
+        const bgImage = SERVICE_BG_IMAGES[this.selectedServiceId()];
+        return bgImage && bgImage.trim().length > 0 ? bgImage : null;
+    });
 
     readonly visibleMandatorySummary = computed(() => {
         const service = this.activeService();
