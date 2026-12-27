@@ -32,10 +32,10 @@ const DEFAULT_TIER_ID = "inf-max";
 const COMBAT_ACHIEVEMENTS_ID: ServiceSection["id"] = "combat-achievements";
 const DIZANAS_QUIVER_ID: ServiceSection["id"] = "dizanas-quiver";
 const BLOOD_TORVA_ID: ServiceSection["id"] = "blood-torva";
-const INFERNAL_BG_IMAGE_PATH = "/images/bg_inferno.webp";
-const QUIVER_BG_IMAGE_PATH = "/images/bg_colosseum.webp";
-const COMBAT_ACHIEVEMENTS_BG_IMAGE_PATH = "/images/bg_combats.webp";
-const BLOOD_TORVA_BG_IMAGE_PATH = "/images/bg_vardorvis.webp";
+const INFERNAL_BG_IMAGE_PATH = "images/bg_inferno.webp";
+const QUIVER_BG_IMAGE_PATH = "images/bg_colosseum.webp";
+const COMBAT_ACHIEVEMENTS_BG_IMAGE_PATH = "images/bg_combats.webp";
+const BLOOD_TORVA_BG_IMAGE_PATH = "images/bg_vardorvis.webp";
 const SERVICE_BG_IMAGES: Record<ServiceSection["id"], string> = {
     [DEFAULT_SERVICE_ID]: INFERNAL_BG_IMAGE_PATH,
     [DIZANAS_QUIVER_ID]: QUIVER_BG_IMAGE_PATH,
