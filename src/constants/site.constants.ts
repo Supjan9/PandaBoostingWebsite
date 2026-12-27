@@ -23,7 +23,7 @@ export const COMPLETED_CAPES_COUNT = "500+";
 export const AVG_COMPLETION_TIME = "~1–2h";
 export const LOGO_IMAGE_PATH = "images/PandaBoosting_Small.jpg";
 export const HOME_SERVICES_SUBCOPY =
-    "Scope and delivery fit only. Exact tier pricing, gear screenshots, and Parsec rules live on the services page.";
+    "For custom services or different gear setups than shown here, open a ticket on discord. I don't upcharge for minor gear downgrades :)";
 export const HOME_SERVICES_FOOTER_NOTE =
     "Select a card to open its gear requirements and tier breakdown.";
 export const HOME_SERVICE_CTA_LABEL = "Gear & tiers";

@@ -2,6 +2,7 @@ import {Component} from "@angular/core";
 import {RouterLink} from "@angular/router";
 import {BRAND_NAME, DISCORD_INVITE_URL, LOGO_IMAGE_PATH} from "../../../constants/site.constants";
 import {FAQ_NAV_LABEL, FAQ_PAGE_ROUTE} from "../../../constants/faq.constants";
+import {COMPLETED_JOBS_NAV_LABEL, COMPLETED_JOBS_PAGE_ROUTE} from "../../../constants/completed-jobs.constants";
 
 @Component({
     selector: "app-navbar",
@@ -21,6 +22,7 @@ import {FAQ_NAV_LABEL, FAQ_PAGE_ROUTE} from "../../../constants/faq.constants";
                     <a routerLink="/services" class="transition hover:text-amber-bright">Services</a>
                     <a routerLink="/about" class="transition hover:text-amber-bright">About me</a>
                     <a routerLink="/reviews" class="transition hover:text-amber-bright">Reviews</a>
+                    <a [routerLink]="completedJobsRoute" class="transition hover:text-amber-bright">{{ completedJobsNavLabel }}</a>
                     <a [routerLink]="faqPageRoute" class="transition hover:text-amber-bright">{{ faqNavLabel }}</a>
                 </nav>
                 <a
@@ -42,4 +44,6 @@ export class NavbarComponent {
     readonly discordInviteUrl = DISCORD_INVITE_URL;
     readonly faqNavLabel = FAQ_NAV_LABEL;
     readonly faqPageRoute = FAQ_PAGE_ROUTE;
+    readonly completedJobsNavLabel = COMPLETED_JOBS_NAV_LABEL;
+    readonly completedJobsRoute = COMPLETED_JOBS_PAGE_ROUTE;
 }
