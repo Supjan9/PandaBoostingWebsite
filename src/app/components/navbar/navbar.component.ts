@@ -4,8 +4,12 @@ import {BRAND_NAME, DISCORD_INVITE_URL, LOGO_IMAGE_PATH} from "../../../constant
 import {FAQ_NAV_LABEL, FAQ_PAGE_ROUTE} from "../../../constants/faq.constants";
 import {COMPLETED_JOBS_NAV_LABEL, COMPLETED_JOBS_PAGE_ROUTE} from "../../../constants/completed-jobs.constants";
 
+const NAVBAR_SELECTOR = "app-navbar";
+const NAVBAR_TICKET_LABEL = "Order Now";
+const NAVBAR_TICKET_ARIA_LABEL = "Open a Discord ticket to start your order";
+
 @Component({
-    selector: "app-navbar",
+    selector: NAVBAR_SELECTOR,
     imports: [RouterLink],
     template: `
         <header class="sticky top-0 z-20 border-b border-hairline bg-charcoal/90 backdrop-blur">
@@ -29,10 +33,10 @@ import {COMPLETED_JOBS_NAV_LABEL, COMPLETED_JOBS_PAGE_ROUTE} from "../../../cons
                         [href]="discordInviteUrl"
                         target="_blank"
                         rel="noreferrer"
-                        aria-label="Open a Discord ticket to start your order"
+                        [attr.aria-label]="ticketAriaLabel"
                         class="rounded-md border border-amber/60 bg-surface-elevated px-4 py-2 text-sm font-medium text-amber-bright transition hover:border-amber-bright hover:bg-amber hover:text-obsidian"
                 >
-                    Discord Ticket
+                    {{ ticketLabel }}
                 </a>
             </div>
         </header>
@@ -46,4 +50,6 @@ export class NavbarComponent {
     readonly faqPageRoute = FAQ_PAGE_ROUTE;
     readonly completedJobsNavLabel = COMPLETED_JOBS_NAV_LABEL;
     readonly completedJobsRoute = COMPLETED_JOBS_PAGE_ROUTE;
+    readonly ticketLabel = NAVBAR_TICKET_LABEL;
+    readonly ticketAriaLabel = NAVBAR_TICKET_ARIA_LABEL;
 }

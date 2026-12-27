@@ -1,104 +1,95 @@
-import {Component, computed, signal} from "@angular/core";
+import {Component, signal} from "@angular/core";
 import {
     COMPLETED_JOBS_ITEMS,
-    COMPLETED_JOBS_MODE_LABELS,
-    COMPLETED_JOBS_PAGE_SUBTITLE,
-    COMPLETED_JOBS_PAGE_TITLE,
-    type CompletedJobItem,
-    type JobExecutionMode
+    type CompletedJobItem
 } from "../../../constants/completed-jobs.constants";
+import {DISCORD_INVITE_URL} from "../../../constants/site.constants";
 
-type ModeFilter = "all" | JobExecutionMode;
+const COMPLETED_JOBS_SELECTOR = "app-completed-jobs";
+const COMPLETED_JOBS_STYLE_URL = "./completed-jobs.component.css";
+const COMPLETED_JOBS_PAGE_HEADING = "Recent completed client services";
+const COMPLETED_JOBS_DISCORD_CTA = "See all completed jobs in our Discord server.";
+const COMPLETED_JOBS_DISCORD_BUTTON_LABEL = "Join Discord";
+const COMPLETED_JOBS_CLOSE_LABEL = "Close";
+const COMPLETED_JOBS_EMPTY_MESSAGE = "No completed jobs available yet.";
+const COMPLETED_JOBS_PREVIEW_ALT = "Completed job proof screenshot";
+const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})/;
+const DISPLAY_DATE_SEPARATOR = ".";
 
 @Component({
-    selector: "app-completed-jobs",
+    selector: COMPLETED_JOBS_SELECTOR,
+    styleUrl: COMPLETED_JOBS_STYLE_URL,
     template: `
-        <section class="mx-auto max-w-6xl px-6 py-12">
-            <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <h1 class="text-3xl font-semibold text-ink">{{ pageTitle }}</h1>
-                    <p class="mt-2 text-sm text-silver">{{ pageSubtitle }}</p>
+        <section class="completed-jobs-page">
+            <header class="completed-jobs-header">
+                <div class="completed-jobs-header-copy">
+                    <h1 class="completed-jobs-title">{{ pageHeading }}</h1>
+                    <p class="completed-jobs-subtitle">{{ discordCta }}</p>
                 </div>
-                <div class="flex gap-2">
-                    <button
-                            type="button"
-                            (click)="setFilter('all')"
-                            class="rounded-md border border-hairline px-3 py-1.5 text-sm text-ink"
-                    >
-                        All
-                    </button>
-                    <button
-                            type="button"
-                            (click)="setFilter('login')"
-                            class="rounded-md border border-hairline px-3 py-1.5 text-sm text-ink"
-                    >
-                        {{ modeLabels.login }}
-                    </button>
-                    <button
-                            type="button"
-                            (click)="setFilter('remote')"
-                            class="rounded-md border border-hairline px-3 py-1.5 text-sm text-ink"
-                    >
-                        {{ modeLabels.remote }}
-                    </button>
-                </div>
-            </div>
+                <a
+                        [href]="discordUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="completed-jobs-discord-btn"
+                >
+                    {{ discordButtonLabel }}
+                </a>
+            </header>
 
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @for (job of filteredJobs(); track job.id) {
-                    <article class="overflow-hidden rounded-lg border border-hairline bg-surface-elevated">
-                        <button
-                                type="button"
-                                (click)="openPreview(job)"
-                                class="block w-full text-left"
-                        >
-                            <img
-                                    [src]="job.thumbnailPath"
-                                    [alt]="job.jobName"
-                                    [width]="job.width"
-                                    [height]="job.height"
-                                    loading="lazy"
-                                    decoding="async"
-                                    class="aspect-video w-full object-cover"
-                            />
-                        </button>
-                        <div class="p-4">
-                            <div class="flex items-center justify-between gap-2">
-                                <h2 class="font-medium text-ink">{{ job.jobName }}</h2>
-                                <span class="text-xs uppercase text-amber-bright">
-                                    {{ modeLabels[job.executionMode] }}
-                                </span>
+            @if (jobs.length === 0) {
+                <p class="completed-jobs-empty">
+                    {{ emptyMessage }}
+                </p>
+            } @else {
+                <div class="completed-jobs-grid">
+                    @for (job of jobs; track job.id) {
+                        <article class="completed-jobs-card">
+                            <button
+                                    type="button"
+                                    (click)="openPreview(job)"
+                                    class="completed-jobs-thumb-btn"
+                            >
+                                <img
+                                        [src]="job.thumbnailPath"
+                                        [alt]="previewAlt"
+                                        [width]="job.width"
+                                        [height]="job.height"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="completed-jobs-thumb"
+                                />
+                            </button>
+                            <div class="completed-jobs-meta">
+                                <p class="completed-jobs-date">{{ job.completedDate }}</p>
                             </div>
-                            <p class="mt-2 text-sm text-silver">{{ job.description }}</p>
-                            <p class="mt-3 text-xs text-silver">{{ job.completedDate }}</p>
-                        </div>
-                    </article>
-                }
-            </div>
+                        </article>
+                    }
+                </div>
+            }
 
             @if (selectedJob(); as active) {
                 <div
-                        class="fixed inset-0 z-30 flex items-center justify-center bg-obsidian/80 p-6"
+                        class="completed-jobs-modal-backdrop"
                         (click)="closePreview()"
                 >
                     <div
-                            class="max-w-4xl rounded-lg border border-hairline bg-charcoal p-4"
+                            class="completed-jobs-modal-panel"
                             (click)="$event.stopPropagation()"
                     >
                         <img
                                 [src]="active.fullImagePath"
-                                [alt]="active.jobName"
+                                [alt]="previewAlt"
                                 decoding="async"
-                                class="max-h-[75vh] w-full object-contain"
+                                class="completed-jobs-modal-image"
                         />
-                        <div class="mt-3 flex items-center justify-between gap-4 text-sm text-silver">
-                            <span>{{ active.jobName }} · {{ modeLabels[active.executionMode] }} · {{ active.completedDate }}</span>
+                        <div class="completed-jobs-modal-footer">
+                            <span>{{ active.completedDate }}</span>
                             <button
                                     type="button"
                                     (click)="closePreview()"
-                                    class="rounded-md border border-hairline px-3 py-1 text-ink"
+                                    class="completed-jobs-close-btn"
                             >
-                                Close
+                                {{ closeLabel }}
                             </button>
                         </div>
                     </div>
@@ -108,26 +99,25 @@ type ModeFilter = "all" | JobExecutionMode;
     `
 })
 export class CompletedJobsComponent {
-    readonly pageTitle = COMPLETED_JOBS_PAGE_TITLE;
-    readonly pageSubtitle = COMPLETED_JOBS_PAGE_SUBTITLE;
-    readonly modeLabels = COMPLETED_JOBS_MODE_LABELS;
+    readonly pageHeading = COMPLETED_JOBS_PAGE_HEADING;
+    readonly discordCta = COMPLETED_JOBS_DISCORD_CTA;
+    readonly discordUrl = DISCORD_INVITE_URL;
+    readonly discordButtonLabel = COMPLETED_JOBS_DISCORD_BUTTON_LABEL;
+    readonly closeLabel = COMPLETED_JOBS_CLOSE_LABEL;
+    readonly emptyMessage = COMPLETED_JOBS_EMPTY_MESSAGE;
+    readonly previewAlt = COMPLETED_JOBS_PREVIEW_ALT;
 
-    private readonly filterMode = signal<ModeFilter>("all");
+    readonly jobs: readonly CompletedJobItem[] = [...COMPLETED_JOBS_ITEMS]
+        .sort((first, second) =>
+            second.completedDate.localeCompare(first.completedDate) || second.id.localeCompare(first.id)
+        )
+        .map((job) => ({
+            ...job,
+            completedDate: this.formatDisplayDate(job.completedDate)
+        }));
+
     private readonly activeJob = signal<CompletedJobItem | null>(null);
-
-    readonly filteredJobs = computed(() => {
-        const mode = this.filterMode();
-        if (mode === "all") {
-            return COMPLETED_JOBS_ITEMS;
-        }
-        return COMPLETED_JOBS_ITEMS.filter((item) => item.executionMode === mode);
-    });
-
     readonly selectedJob = this.activeJob.asReadonly();
-
-    setFilter(mode: ModeFilter): void {
-        this.filterMode.set(mode);
-    }
 
     openPreview(job: CompletedJobItem): void {
         this.activeJob.set(job);
@@ -135,5 +125,13 @@ export class CompletedJobsComponent {
 
     closePreview(): void {
         this.activeJob.set(null);
+    }
+
+    private formatDisplayDate(isoDate: string): string {
+        const match = ISO_DATE_PATTERN.exec(isoDate);
+        if (!match) {
+            return isoDate;
+        }
+        return `${match[3]}${DISPLAY_DATE_SEPARATOR}${match[2]}${DISPLAY_DATE_SEPARATOR}${match[1]}`;
     }
 }

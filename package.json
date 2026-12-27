@@ -5,8 +5,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "watch": "ng build --watch --configuration development",
+    "jobs:sync": "node scripts/generate-completed-jobs.mjs",
+    "prebuild": "node scripts/generate-completed-jobs.mjs",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development"
+    "jobs:import": "python scripts/import-edited-jobs.py"
   },
   "dependencies": {
     "@angular/common": "^21.0.0",
