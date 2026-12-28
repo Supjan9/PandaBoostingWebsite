@@ -150,5 +150,15 @@ export const COMPLETED_JOBS_ITEMS: readonly CompletedJobItem[] = [
         "fullImagePath": "images/completed-jobs/full/2026-12-27_nnlaQZoeuf.webp",
         "width": 480,
         "height": 270
+    },
+    {
+        "id": "job-0016",
+        "jobName": "Completed Job 2026-12-28_REA6Msa5Ly",
+        "description": "Completed order proof screenshot.",
+        "completedDate": "2026-12-28",
+        "thumbnailPath": "images/completed-jobs/thumbs/2026-12-28_REA6Msa5Ly.webp",
+        "fullImagePath": "images/completed-jobs/full/2026-12-28_REA6Msa5Ly.webp",
+        "width": 480,
+        "height": 270
     }
 ];
