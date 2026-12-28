@@ -1,0 +1,19 @@
+.navbar-host {
+    display: block;
+    position: relative;
+    z-index: 40;
+}
+
+.mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    min-height: 100dvh;
+    background-color: var(--color-obsidian, #09090b);
+    overscroll-behavior: contain;
+    isolation: isolate;
+}
+
+:host-context(body.mobile-nav-open) {
+    overflow: hidden;
+}

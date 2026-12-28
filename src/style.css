@@ -21,3 +21,8 @@ html {
 .tabular-nums-ui {
     font-variant-numeric: tabular-nums;
 }
+
+body.mobile-nav-open {
+    overflow: hidden;
+    touch-action: none;
+}
